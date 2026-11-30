@@ -50,17 +50,23 @@ y en ruby <p>Precio de excedente: <%= number_with_precision(@surplus_price, prec
 
 3. Etiquetas de código. Copia de tu proyecto un ejemplo de cada: expresión implícita, expresión explícita, bloque @{ }, @@ y comentario @* *@, junto con el HTML que genera cada uno (código fuente de la página). ¿Por qué info@novaharvest.es no necesita @@ y @novaharvest sí?
 
-expresion implicita: <h2>@Model.Surplus.Product</h2> que convierte el html a Cereza Picota
+expresion implicita: <h2>@Model.Surplus.Product</h2>
+html generado: <h2>Cereza Picota</h2>
 
-expresion explicita: <p>Nota del productor: @(Model.Surplus.Note ?? "Sin observaciones")</p> que genera recoger antes de las 14 o urgente o un null
+expresion explicita: <p>Nota del productor: @(Model.Surplus.Note ?? "Sin observaciones")</p>
+html generado: <p>Nota del productor: Recoger antes de las 14:00</p> si la nota es null sale sin observaciones
 
-el bloque de @{} puede ser el del titulo  @{ ViewData["Title"] = "Acerca de"; }  el html generado es el titulo de la pestaña
+bloque @{ }: @{ ViewData["Title"] = "Acerca de"; } en About.cshtml
+no escribe nada en el html, solo deja el titulo para el layout y sale en la pestaña: <title>NovaHarvest - Acerca de</title>
 
- el @@ es cuando quieres poner un @ pero sin que sea codigo  por ejemplo la linea de <p>Escríbenos a info@novaharvest.es o síguenos en @@novaharvest</p>
+@@: <p>Escríbenos a info@novaharvest.es o síguenos en @@novaharvest</p>
+html generado: <p>Escríbenos a info@novaharvest.es o síguenos en @novaharvest</p>
 
- y @**@ no tengo ninguno pero se explicarlo son comentarios de c# que no llegan al cliente no son comentarios normales no generan ningun html ni nada 
+comentario : @*esto es un comentario de razor*@ en About.cshtml
+no genera nada de html no sale en el codigo fuente
 
- no necesita un doble @ por que esta puesta entre palabras y se entiende que es parte del texto no es lo mismo poner @user a digle@gmail.com por que como para usar codigo en c# se empieza con el arroba el sistema lo interpreta como tal y aunque haya algo que no existe lo pondra como error de compilacion o un warning no se exactamente
+info@novaharvest.es no necesita @@ porque la @ esta pegada a letras y razor la deja como texto
+@novaharvest esta despues de un espacio y razor lo toma como codigo da error por eso se pone @@novaharvest
 
 ---
 
@@ -134,7 +140,7 @@ Si el valor es null o false Razor no pone el atributo por eso class solo sale cu
 
 
 
-1. Directivas. Haz una tabla con cada directiva o fichero especial de tu proyecto (@page, @page "/ticket", @model, @using, @namespace, @inject, _ViewStart.cshtml y Layout = null) y el comportamiento por defecto que cambia. Quita @namespace de _ViewImports.cshtml: copia el error y explícalo. ¿Por qué /reservations/ticket da 404?
+6. Directivas. Haz una tabla con cada directiva o fichero especial de tu proyecto (@page, @page "/ticket", @model, @using, @namespace, @inject, _ViewStart.cshtml y Layout = null) y el comportamiento por defecto que cambia. Quita @namespace de _ViewImports.cshtml: copia el error y explícalo. ¿Por qué /reservations/ticket da 404?
 
 | directiva         | que hace                                                                |
 | ----------------- | ----------------------------------------------------------------------- |
@@ -151,7 +157,9 @@ codigo:
 
 ![pregunta 6 codigo comentado con error](../backend/NovaHarvest.Web/wwwroot/img/image13.png)
 
-al quitar @namespace da el error CS0246: no encuentra StatusModel ni SurplusModel @namespace dice donde crea razor la clase de cada pagina sin el no puede compilar y como todo se compila a la vez si no encuentra algo no puede generar nada
+al quitar @namespace da el error `CS0246`: no encuentra StatusModel ni SurplusModel @namespace dice donde crea razor la clase de cada pagina sin el no puede compilar y como todo se compila a la vez si no encuentra algo no puede generar nada
+
+ ticket da error 404 porque Ticket.cshtml esta en Pages/Reservations/, y por defecto su url seria /reservations/ticket, pero @page "/ticket" sustituye esa ruta por /ticket la pagina solo existe en /ticket, y en /reservations/ticket no hay ninguna pagina, asi que razor responde 404
 
 ---
 
@@ -177,15 +185,15 @@ al quitar @namespace da el error CS0246: no encuentra StatusModel ni SurplusMode
 | IsSoldOut    | bool     | ==                       | solo hay dos opciones, agotado o no    |
 | IsUrgent     | bool     | <=, > y &&               | solo hay dos opciones, urgente o no    |
 
-en cuanto a por que remaininkg y boxkg dan cajas completas es por que dividimos enteros y los resultados tambien salen enteros por que se corta por que es un int aun que al final me queden 0,9 al ser int lo corta y se queda en 0 igual 
+en cuanto a por que remaininkg y boxkg dan cajas completas es por que dividimos enteros y los resultados tambien salen enteros  aun que al final me queden 0,9 al ser int lo corta y se queda en 0 igual 
 
-que pasaria si los kg fueran decimales pues que saldrian cajas a medias lo cual no es entregable con matices (como por ejemplo sea media pero se complete la otra media con otro producto del mismo tipo es decir si una caja traen 12 palmeras de crema pero yo no quiero tantas puedo pedir 5 de crema y otras 5 de otro sabor por lo menos eso si nos dejan hacer los proveedores de la tienda de mis padres y solo en productos determinados no en todos ) ese podria ser una opcion o la otra es que se sigan mandando cajas completas por que fullboxes es un int.
+que pasaria si los kg fueran decimales pues que saldrian cajas a medias lo cual no es entregable con matices (como por ejemplo sea media pero se complete la otra media con otro producto del mismo tipo es decir si una caja traen 12 palmeras de crema pero yo no quiero tantas puedo pedir 5 de crema y otras 5 de otro sabor por lo menos eso si nos dejan hacer los proveedores de la tienda de mis padres y solo en productos determinados no en todos ) pero en tema de codigo yo creo que daria error de compilacion
 
 que escribe razor si muestras directamente un bool si muestro un bool directamente, razor escribe True o False con @Model.IsSoldOut sale True si no queda nada y False si queda algo en un atributo es distinto en el boton se usa disabled="@Model.IsSoldOut". si es true escribe disabled="disabled" y si es false no escribe nada
 
 si fuera null razor no escribiria nada pero si es en un atributo el null desaparece
 
-cuantas cajas y kilos sueltos saldrían con 223,5 kg pues es un calculo simple d 223,5 / 5 son 44,7 cajas quedarian sueltos 3,5 kg que son el 0,7 del resultado
+cuantas cajas y kilos sueltos saldrían con 223,5 kg pues es un calculo simple 223,5 / 5 son 44,7 cajas quedarian sueltos 3,5 kg que son el 0,7 del resultado
 
 ---
 
@@ -196,7 +204,7 @@ cuantas cajas y kilos sueltos saldrían con 223,5 kg pues es un calculo simple d
 
 
 
-8. Cultura. Quita UseRequestLocalization("es-ES") (y vuelve a ponerlo al terminar). Copia lo que muestran los precios de /surplus y la fecha de / con Docker y con dotnet run. Explica las diferencias y por qué esa línea las elimina.
+1. Cultura. Quita UseRequestLocalization("es-ES") (y vuelve a ponerlo al terminar). Copia lo que muestran los precios de /surplus y la fecha de / con Docker y con dotnet run. Explica las diferencias y por qué esa línea las elimina.
 
 dotnet run:
 
@@ -208,11 +216,11 @@ Docker:
 
 ![pregunta 8 fecha](../backend/NovaHarvest.Web/wwwroot/img/cuestiones-image7.png)
 
-la diferencia esta en que dotnet run coge directamente la region del ordenador es decir que aunque hubieras estado en un pais con el ordenador configurado en la region de la libra hubiera salido asi lo hereda del sistema del equipo con el tiempo pasa lo mismo, aunque no le hice captura
 
-con docker como va aislado de la maquina al ver un simbolo raro busque y vi que pueden pasar dos cosas 
+sin el atributo cada entorno formatea con su idioma/moneda por defecto con dotnet run  coge la region del ordenador  los precios salen como 2,24 € y la fecha en español si el ordenador estuviera en otra region saldria con su formato, por ejemplo con la libra 
 
-1 que herede una cultura por defecto normalmente ingles de eeuu o 2 lo que ha pasado aqui, que usa por defecto una cultura invariante ¤ que es el simbolo generico de moneda con el tiempo lo pone en el idioma en el que este docker
+con docker el contenedor esta aislado del ordenador y no tiene una region configurada asi que usa la cultura invariante por eso en mi captura el precio sale con el simbolo ¤ en vez de € y la fecha sale en ingles
+el atributo  UseRequestLocalization("es-ES") sirve para mostrar el formato de la moneda y el idioma
 
 ---
 
@@ -221,7 +229,7 @@ con docker como va aislado de la maquina al ver un simbolo raro busque y vi que 
 
 
 
-9. Ámbito. Cambia temporalmente el contador de /status por una variable local en un @{ } de la página y recarga varias veces: ¿qué ves y por qué? Con SiteStats, ¿qué ve otro navegador, y qué pasa tras docker compose restart backend? ¿Por qué el layout no puede leer una variable declarada en Status.cshtml, y cómo le llega entonces el título?
+1. Ámbito. Cambia temporalmente el contador de /status por una variable local en un @{ } de la página y recarga varias veces: ¿qué ves y por qué? Con SiteStats, ¿qué ve otro navegador, y qué pasa tras docker compose restart backend? ¿Por qué el layout no puede leer una variable declarada en Status.cshtml, y cómo le llega entonces el título?
 
 con dotnet run:
 

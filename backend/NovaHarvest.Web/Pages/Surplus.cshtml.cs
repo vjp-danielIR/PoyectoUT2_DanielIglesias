@@ -19,7 +19,7 @@ public class SurplusModel : PageModel
         AvailableKg = 343,
         ReservedKg = 120,
         PricePerKg = 3.20m,
-        Note = "Recoger antes de las 14:00"
+      Note = "<b>Recoger antes de las 14:00</b>"
     };
 
     public DateTime ExpiryDate { get; private set; }
@@ -51,7 +51,7 @@ public class SurplusModel : PageModel
         }
         else if (RemainingKg < LowStockKg)
         {
-            Status = "Ultimos kilos";
+          Status = "¡Últimos kilos!";
         }
         else
         {

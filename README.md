@@ -78,12 +78,12 @@ novaharvest-web/
                 └── logo.png
 ```
 
-| Pieza | Qué es |
-|---|---|
-| `compose.yaml` | Describe el entorno completo: qué servicios hay y cómo se conectan |
-| `web/` | El servidor web: nginx y su configuración. No contiene ningún fichero que servir |
-| `backend/` | El servidor de aplicaciones: el proyecto ASP.NET Core y cómo se construye su imagen |
-| `wwwroot/` | Los ficheros estáticos de NovaHarvest. |
+| Pieza          | Qué es                                                                              |
+| -------------- | ----------------------------------------------------------------------------------- |
+| `compose.yaml` | Describe el entorno completo: qué servicios hay y cómo se conectan                  |
+| `web/`         | El servidor web: nginx y su configuración. No contiene ningún fichero que servir    |
+| `backend/`     | El servidor de aplicaciones: el proyecto ASP.NET Core y cómo se construye su imagen |
+| `wwwroot/`     | Los ficheros estáticos de NovaHarvest.                                              |
 
 `logo.png` es una imagen libre (el logotipo que diseñes para NovaHarvest).
 
@@ -121,10 +121,10 @@ novaharvest-web/
 
 ### 3.1. Servicios
 
-| Servicio (`compose.yaml`) | Qué es | Puertos |
-|---|---|---|
-| `web` | nginx `1.27-alpine` con su propio `nginx.conf` | Publica el **8080** del equipo anfitrión hacia su puerto 80 |
-| `backend` | `NovaHarvest.Web` (ASP.NET Core sobre Kestrel), escuchando en el **8080** del contenedor | **Ninguno** publicado al exterior |
+| Servicio (`compose.yaml`) | Qué es                                                                                   | Puertos                                                     |
+| ------------------------- | ---------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| `web`                     | nginx `1.27-alpine` con su propio `nginx.conf`                                           | Publica el **8080** del equipo anfitrión hacia su puerto 80 |
+| `backend`                 | `NovaHarvest.Web` (ASP.NET Core sobre Kestrel), escuchando en el **8080** del contenedor | **Ninguno** publicado al exterior                           |
 
 ### 3.2. Requisitos
 
@@ -145,16 +145,16 @@ novaharvest-web/
 
 Todas responden a `GET` y son **exactamente** estas:
 
-| Ruta | Título | Texto del enlace en el menú | Contenido |
-|---|---|---|---|
-| `/` | Inicio | Inicio | Presentación de NovaHarvest: qué problema quiere resolver y para quién (3 o 4 frases) |
-| `/about` | Acerca de | Acerca de | Proyecto, centro (`IES Valle del Jerte`), autor (tu nombre) y versión (`0.1.0`) |
-| `/status` | Estado del servidor | Estado | Fecha y hora del servidor, con formato `16/10/2026 09:31:05`, y el texto `Página generada por ASP.NET Core (Kestrel)` |
+| Ruta      | Título              | Texto del enlace en el menú | Contenido                                                                                                             |
+| --------- | ------------------- | --------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `/`       | Inicio              | Inicio                      | Presentación de NovaHarvest: qué problema quiere resolver y para quién (3 o 4 frases)                                 |
+| `/about`  | Acerca de           | Acerca de                   | Proyecto, centro (`IES Valle del Jerte`), autor (tu nombre) y versión (`0.1.0`)                                       |
+| `/status` | Estado del servidor | Estado                      | Fecha y hora del servidor, con formato `16/10/2026 09:31:05`, y el texto `Página generada por ASP.NET Core (Kestrel)` |
 
-| Estático | URL |
-|---|---|
+| Estático        | URL             |
+| --------------- | --------------- |
 | Hoja de estilos | `/css/site.css` |
-| Logotipo | `/img/logo.png` |
+| Logotipo        | `/img/logo.png` |
 
 Cualquier otra ruta responde **404**.
 
@@ -209,50 +209,50 @@ Antes de entregar, ejecuta estas comprobaciones **en orden**, en un clon limpio 
 
 ### Repositorio y código
 
-| # | Acción | Resultado esperado | CE |
-|---|---|---|---|
-| C1 | `git ls-files` | Coincide **exactamente** con la estructura del apartado 1. No aparece nada de `bin/` ni `obj/` | g |
-| C2 | `git log --oneline` | Al menos 3 commits con mensajes que describen el cambio, entre ellos `Hito 1:`, `Hito 2:` y `Hito 3:` | g |
-| C3 | Revisar `backend/Dockerfile` y `backend/.dockerignore` | Dos etapas: compila con la imagen del SDK de .NET 10 y ejecuta con la de ASP.NET Core 10. `.dockerignore` excluye `bin/` y `obj/` | g |
-| C4 | Revisar `web/nginx.conf` | Reenvía **todas** las peticiones a `backend` y pasa la cabecera `Host`. No sirve ningún fichero propio | d |
-| C5 | Revisar `Program.cs` | Parte de la plantilla de `dotnet new web` (solo se añaden líneas). Las tres páginas se generan con código C# | b |
-| C6 | Revisar `wwwroot/` y `Program.cs` | `site.css` y `logo.png` están en `wwwroot/` y se sirven con `MapStaticAssets()` | d |
+| #   | Acción                                                 | Resultado esperado                                                                                                                | CE  |
+| --- | ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- | --- |
+| C1  | `git ls-files`                                         | Coincide **exactamente** con la estructura del apartado 1. No aparece nada de `bin/` ni `obj/`                                    | g   |
+| C2  | `git log --oneline`                                    | Al menos 3 commits con mensajes que describen el cambio, entre ellos `Hito 1:`, `Hito 2:` y `Hito 3:`                             | g   |
+| C3  | Revisar `backend/Dockerfile` y `backend/.dockerignore` | Dos etapas: compila con la imagen del SDK de .NET 10 y ejecuta con la de ASP.NET Core 10. `.dockerignore` excluye `bin/` y `obj/` | g   |
+| C4  | Revisar `web/nginx.conf`                               | Reenvía **todas** las peticiones a `backend` y pasa la cabecera `Host`. No sirve ningún fichero propio                            | d   |
+| C5  | Revisar `Program.cs`                                   | Parte de la plantilla de `dotnet new web` (solo se añaden líneas). Las tres páginas se generan con código C#                      | b   |
+| C6  | Revisar `wwwroot/` y `Program.cs`                      | `site.css` y `logo.png` están en `wwwroot/` y se sirven con `MapStaticAssets()`                                                   | d   |
 
 ### Con Docker
 
-| # | Acción | Resultado esperado | CE |
-|---|---|---|---|
-| C7 | `docker compose up -d --build` | Se construyen las dos imágenes y arrancan los dos contenedores **a la primera**, sin errores | g |
-| C8 | `docker compose ps` | Dos servicios en ejecución. Solo `web` publica un puerto (`8080->80`) | d |
-| C9 | Abrir `http://localhost:8080/` y recorrer el menú | Las tres páginas cargan con estilos, logotipo y la misma cabecera, menú y pie | f |
-| C10 | Ver el código fuente de cada página | Cumple los 6 puntos del apartado 4.2 (incluidos `<title>`, orden del menú, `<h1>` y año actual) | f |
-| C11 | Abrir `/status` y recargar varias veces | Fecha y hora del servidor con formato `16/10/2026 09:31:05`, que cambia en cada recarga | b |
-| C12 | Abrir `/css/site.css` y `/img/logo.png` | Se descargan la hoja de estilos y la imagen | d |
-| C13 | Abrir `/nada` | 404 | f |
-| C14 | `curl -I http://localhost:8080/status` | `200`, con `Content-Type: text/html` y `Server: nginx` | d |
-| C15 | `docker compose stop backend` y abrir `/` y `/css/site.css` | nginx responde 502 en ambos | d |
-| C16 | `docker compose start backend` y abrir `/` | Todo vuelve a funcionar | d |
-| C17 | `docker compose down` | Se paran y eliminan los contenedores | g |
+| #   | Acción                                                      | Resultado esperado                                                                              | CE  |
+| --- | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | --- |
+| C7  | `docker compose up -d --build`                              | Se construyen las dos imágenes y arrancan los dos contenedores **a la primera**, sin errores    | g   |
+| C8  | `docker compose ps`                                         | Dos servicios en ejecución. Solo `web` publica un puerto (`8080->80`)                           | d   |
+| C9  | Abrir `http://localhost:8080/` y recorrer el menú           | Las tres páginas cargan con estilos, logotipo y la misma cabecera, menú y pie                   | f   |
+| C10 | Ver el código fuente de cada página                         | Cumple los 6 puntos del apartado 4.2 (incluidos `<title>`, orden del menú, `<h1>` y año actual) | f   |
+| C11 | Abrir `/status` y recargar varias veces                     | Fecha y hora del servidor con formato `16/10/2026 09:31:05`, que cambia en cada recarga         | b   |
+| C12 | Abrir `/css/site.css` y `/img/logo.png`                     | Se descargan la hoja de estilos y la imagen                                                     | d   |
+| C13 | Abrir `/nada`                                               | 404                                                                                             | f   |
+| C14 | `curl -I http://localhost:8080/status`                      | `200`, con `Content-Type: text/html` y `Server: nginx`                                          | d   |
+| C15 | `docker compose stop backend` y abrir `/` y `/css/site.css` | nginx responde 502 en ambos                                                                     | d   |
+| C16 | `docker compose start backend` y abrir `/`                  | Todo vuelve a funcionar                                                                         | d   |
+| C17 | `docker compose down`                                       | Se paran y eliminan los contenedores                                                            | g   |
 
 ### Sin Docker
 
-| # | Acción | Resultado esperado | CE |
-|---|---|---|---|
-| C18 | `dotnet build` en `backend/NovaHarvest.Web/` | 0 errores y 0 advertencias | f |
-| C19 | `dotnet run` en `backend/NovaHarvest.Web/` y abrir la URL que muestra la consola | Las mismas páginas, con estilos y logotipo. `curl -I` muestra `Server: Kestrel` | c |
+| #   | Acción                                                                           | Resultado esperado                                                              | CE  |
+| --- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | --- |
+| C18 | `dotnet build` en `backend/NovaHarvest.Web/`                                     | 0 errores y 0 advertencias                                                      | f   |
+| C19 | `dotnet run` en `backend/NovaHarvest.Web/` y abrir la URL que muestra la consola | Las mismas páginas, con estilos y logotipo. `curl -I` muestra `Server: Kestrel` | c   |
 
 ### Memoria
 
-| # | Acción | Resultado esperado | CE |
-|---|---|---|---|
-| C20 | Leer el apartado **Arranque** del `README.md` | Están los comandos para levantar y parar con Docker, para `dotnet run`, y las URL | g |
-| C21 | Leer el apartado **Arquitectura** del `README.md` | El diagrama muestra navegador, `web`, `backend`, los puertos y el recorrido de una petición | d |
+| #   | Acción                                            | Resultado esperado                                                                          | CE  |
+| --- | ------------------------------------------------- | ------------------------------------------------------------------------------------------- | --- |
+| C20 | Leer el apartado **Arranque** del `README.md`     | Están los comandos para levantar y parar con Docker, para `dotnet run`, y las URL           | g   |
+| C21 | Leer el apartado **Arquitectura** del `README.md` | El diagrama muestra navegador, `web`, `backend`, los puertos y el recorrido de una petición | d   |
 
 ### Fases
 
-| # | Acción | Resultado esperado | CE |
-|---|---|---|---|
-| C22 | Volver al commit de cada hito y hacer `docker compose up -d --build` | Cada hito funciona como describe el apartado 2 | g |
+| #   | Acción                                                               | Resultado esperado                             | CE  |
+| --- | -------------------------------------------------------------------- | ---------------------------------------------- | --- |
+| C22 | Volver al commit de cada hito y hacer `docker compose up -d --build` | Cada hito funciona como describe el apartado 2 | g   |
 
 > Así se trabaja en entornos de programación reales, los commits deben representar un cambio que funciona y a poder ser, aislado del resto.
 
@@ -262,14 +262,14 @@ Antes de entregar, ejecuta estas comprobaciones **en orden**, en un clon limpio 
 
 Cada paso termina, como mínimo, en un commit. **Por ejemplo**:
 
-| Paso | Tarea |
-|---|---|
-| 1 | Repositorio y `.gitignore` |
-| 2 | **Hito 1**: nginx sirviendo `index.html` con Docker Compose |
-| 3 | **Hito 2**: `nginx.conf` con *reverse proxy* y backend simulado |
-| 4 | Proyecto `NovaHarvest.Web` funcionando con `dotnet run`: estáticos y las tres páginas |
-| 5 | **Hito 3**: `Dockerfile` multi-etapa y `.dockerignore`; el backend real sustituye al simulado |
-| 6 | `README.md`: arranque, arquitectura y `cuestiones-ut2.md` |
+| Paso | Tarea                                                                                         |
+| ---- | --------------------------------------------------------------------------------------------- |
+| 1    | Repositorio y `.gitignore`                                                                    |
+| 2    | **Hito 1**: nginx sirviendo `index.html` con Docker Compose                                   |
+| 3    | **Hito 2**: `nginx.conf` con *reverse proxy* y backend simulado                               |
+| 4    | Proyecto `NovaHarvest.Web` funcionando con `dotnet run`: estáticos y las tres páginas         |
+| 5    | **Hito 3**: `Dockerfile` multi-etapa y `.dockerignore`; el backend real sustituye al simulado |
+| 6    | `README.md`: arranque, arquitectura y `cuestiones-ut2.md`                                     |
 
 Comprueba a menudo que sigue arrancando **en Docker**, no solo con `dotnet run`.
 
@@ -296,16 +296,16 @@ La nota de cada CE se calcula en tres pasos, con la misma regla para todos.
 
 **Paso 1. Nota de cada pregunta.**
 
-| Nota | ¿Qué responde? | ¿En qué se apoya? |
-|---|---|---|
-| 0 | Nada, o es incorrecta | — |
-| 3 | Menos de la mitad de lo que se pregunta | — |
-| 5 | Casi todo, pero le falta alguna parte | Genérica |
-| 6 | Casi todo, pero le falta alguna parte | Cita su proyecto |
-| 7 | Casi todo, pero le falta alguna parte | Con evidencias reales |
-| 8 | Todo lo que se pregunta | Genérica |
-| 9 | Todo lo que se pregunta | Cita su proyecto |
-| 10 | Todo lo que se pregunta | Con evidencias reales |
+| Nota | ¿Qué responde?                          | ¿En qué se apoya?     |
+| ---- | --------------------------------------- | --------------------- |
+| 0    | Nada, o es incorrecta                   | —                     |
+| 3    | Menos de la mitad de lo que se pregunta | —                     |
+| 5    | Casi todo, pero le falta alguna parte   | Genérica              |
+| 6    | Casi todo, pero le falta alguna parte   | Cita su proyecto      |
+| 7    | Casi todo, pero le falta alguna parte   | Con evidencias reales |
+| 8    | Todo lo que se pregunta                 | Genérica              |
+| 9    | Todo lo que se pregunta                 | Cita su proyecto      |
+| 10   | Todo lo que se pregunta                 | Con evidencias reales |
 
 - **Genérica**: valdría igual para cualquier otro proyecto.
 - **Cita su proyecto**: nombra **sus** ficheros, servicios, puertos o rutas.
@@ -319,15 +319,15 @@ La nota de cada CE se calcula en tres pasos, con la misma regla para todos.
 
 ### 9.2. Criterios
 
-| CE | Comprobaciones | Preguntas | Nota |
-|---|---|---|---|
-| **a)** Modelos de ejecución en el servidor y en el cliente | — | P1, P10 | |
-| **b)** Generación dinámica de páginas | C5, C11 | P2 | |
-| **c)** Mecanismos de ejecución de código en el servidor web | C19 | P3 | |
-| **d)** Servidor de aplicaciones e integración con el servidor web | C4, C6, C8, C12, C14, C15, C16, C21 | P4, P5 | |
-| **e)** Lenguajes y tecnologías del entorno servidor | — | P6 | |
-| **f)** Integración del lenguaje de marcas con el lenguaje del servidor | C9, C10, C13, C18 | P7 | |
-| **g)** Herramientas de programación en entorno servidor | C1, C2, C3, C7, C17, C20, C22 | P8, P9 | |
+| CE                                                                     | Comprobaciones                      | Preguntas | Nota |
+| ---------------------------------------------------------------------- | ----------------------------------- | --------- | ---- |
+| **a)** Modelos de ejecución en el servidor y en el cliente             | —                                   | P1, P10   |      |
+| **b)** Generación dinámica de páginas                                  | C5, C11                             | P2        |      |
+| **c)** Mecanismos de ejecución de código en el servidor web            | C19                                 | P3        |      |
+| **d)** Servidor de aplicaciones e integración con el servidor web      | C4, C6, C8, C12, C14, C15, C16, C21 | P4, P5    |      |
+| **e)** Lenguajes y tecnologías del entorno servidor                    | —                                   | P6        |      |
+| **f)** Integración del lenguaje de marcas con el lenguaje del servidor | C9, C10, C13, C18                   | P7        |      |
+| **g)** Herramientas de programación en entorno servidor                | C1, C2, C3, C7, C17, C20, C22       | P8, P9    |      |
 
 **Nota del RA1** = media de las notas de los CE (todos valen igual).
 
@@ -353,13 +353,13 @@ La nota de cada CE se calcula en tres pasos, con la misma regla para todos.
 
     ## 3. Páginas
 
-| URL | Páginas| PageModel |
-|---|---|---|
-| `/` | `Pages/Index.cshtml` | - |
-| `/surplus` | `Pages/Surplus.cshtml` | `Pages/Surplus.cshtml.cs` (`SurplusModel`) |
-| `/about` | `Pages/About.cshtml` | - |
-| `/status` | `Pages/Status.cshtml` | `Pages/Status.cshtml.cs` (`StatusModel`) |
-| `/ticket` | `Pages/Reservations/Ticket.cshtml` | - |
+| URL        | Páginas                            | PageModel                                             |
+| ---------- | ---------------------------------- | ----------------------------------------------------- |
+| `/`        | `Pages/Index.cshtml`               | -                                                     |
+| `/surplus` | `Pages/Surplus.cshtml`             | `Pages/Surplus.cshtml.cs` (`SurplusModel`)            |
+| `/about`   | `Pages/About.cshtml`               | -                                                     |
+| `/status`  | `Pages/Status.cshtml`              | `Pages/Status.cshtml.cs` (`StatusModel`)              |
+| `/ticket`  | `Pages/Reservations/Ticket.cshtml` | `Pages/Reservations/Ticket.cshtml.cs` (`TicketModel`) |
 
 Ficheros especiales de `Pages/`:
 
